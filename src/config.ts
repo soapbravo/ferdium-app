@@ -650,7 +650,7 @@ export const DEFAULT_APP_SETTINGS = {
   alwaysShowWorkspaces: false,
   useCompactWorkspaceDrawer: false,
   hideAllServicesWorkspace: false,
-  liftSingleInstanceLock: false,
+  liftSingleInstanceLock: true,
   enableLongPressServiceHint: false,
   isTodosFeatureEnabled: true,
   customTodoServer: '',
