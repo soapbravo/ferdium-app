@@ -2,6 +2,8 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+**This is an offline-focused fork (`origin` = soapbravo/ferdium-app, upstream = `srcgit`).** Fork-only changes, the upstream sync workflow and build/recipe gotchas are in @docs/FORK.md — read it before changing build, recipe, local-server or dependency code, and keep it up to date.
+
 ## Project Overview
 
 Ferdium is an Electron desktop app that aggregates messaging services (Slack, WhatsApp, Gmail, etc.) into a single window. It's a hard fork of Franz with no restrictions. Uses Electron + React + MobX + TypeScript with an embedded AdonisJS internal server.
