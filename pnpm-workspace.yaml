@@ -1,5 +1,7 @@
 overrides:
   usocket: _EXCLUDED_
+  # 1.8.1/1.8.2 appeared right after the Dec 2026 npm worm wave; keep the long-standing release.
+  'app-builder-lib>@noble/hashes': 1.8.0
 
 peerDependencyRules:
   allowedVersions:
