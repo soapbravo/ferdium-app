@@ -1,5 +1,6 @@
 # Prefer unix-style line-ending (lf)
 *       text    eol=lf
+*.cmd   text    eol=crlf
 *.png   binary
 *.jpg   binary
 *.jpeg  binary
