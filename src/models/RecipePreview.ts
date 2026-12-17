@@ -1,3 +1,5 @@
+import { bundledRecipeIcon } from '../helpers/asar-helpers';
+
 export interface IRecipePreview {
   id: string;
   name: string;
@@ -37,5 +39,12 @@ export default class RecipePreview {
     }
 
     Object.assign(this, data);
+
+    if (this.icons?.svg) {
+      this.icons = {
+        ...this.icons,
+        svg: bundledRecipeIcon(this.id, this.icons.svg),
+      };
+    }
   }
 }

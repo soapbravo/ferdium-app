@@ -75,6 +75,22 @@ const copyManualAssets = () => {
   fsPkg.outputJsonSync(`${outDir}/buildInfo.json`, buildInfoData);
 };
 
+// Packaged recipes only reference their icons on a CDN; bundle them so they render offline.
+const copyRecipeIcons = () => {
+  const recipesDir = './recipes/recipes';
+  if (!fs.existsSync(recipesDir)) {
+    return;
+  }
+  const iconsDir = `${outDir}/recipes/icons`;
+  fs.mkdirSync(iconsDir, { recursive: true });
+  for (const id of fs.readdirSync(recipesDir)) {
+    const icon = `${recipesDir}/${id}/icon.svg`;
+    if (fs.existsSync(icon)) {
+      fs.copyFileSync(icon, `${iconsDir}/${id}.svg`);
+    }
+  }
+};
+
 const runEsbuild = async () => {
   const startTime = performance.now();
 
@@ -87,6 +103,7 @@ const runEsbuild = async () => {
     log(chalk.blue('Cleaning'), outDir);
   }
   copyManualAssets();
+  copyRecipeIcons();
 
   // Source files
   const entryPoints = await glob('./src/**/*.{ts,tsx,js,jsx}');

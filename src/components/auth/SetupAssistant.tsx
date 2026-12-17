@@ -8,6 +8,7 @@ import {
 } from 'react-intl';
 import withStyles, { type WithStylesProps } from 'react-jss';
 import { CDN_URL } from '../../config';
+import { bundledRecipeIcon } from '../../helpers/asar-helpers';
 import globalMessages from '../../i18n/globalMessages';
 import Infobox from '../ui/Infobox';
 import Modal from '../ui/Modal';
@@ -248,7 +249,10 @@ class SetupAssistant extends Component<IProps, IState> {
                 type="button"
               >
                 <img
-                  src={`${CDN_URL}/recipes/dist/${id}/src/icon.svg`}
+                  src={bundledRecipeIcon(
+                    id,
+                    `${CDN_URL}/recipes/dist/${id}/src/icon.svg`,
+                  )}
                   className={classes.serviceIcon}
                   alt=""
                 />
@@ -279,7 +283,13 @@ class SetupAssistant extends Component<IProps, IState> {
           close={() => this.setState({ isSlackModalOpen: false })}
         >
           <div className={classes.slackModalContent}>
-            <img src={`${CDN_URL}/recipes/dist/slack/src/icon.svg`} alt="" />
+            <img
+              src={bundledRecipeIcon(
+                SLACK_ID,
+                `${CDN_URL}/recipes/dist/slack/src/icon.svg`,
+              )}
+              alt=""
+            />
             <H1>Create your first Slack workspace</H1>
             <form
               onSubmit={e => {
